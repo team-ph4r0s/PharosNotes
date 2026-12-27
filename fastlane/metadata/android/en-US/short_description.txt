@@ -1,0 +1,1 @@
+Local Markdown notes with FTS4 search, colored graph, and encrypted vault.
