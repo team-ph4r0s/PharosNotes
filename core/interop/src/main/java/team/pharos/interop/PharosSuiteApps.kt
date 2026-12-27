@@ -1,0 +1,78 @@
+package team.pharos.interop
+
+data class PharosSuiteApp(
+    val id: String,
+    val displayName: String,
+    val packageId: String,
+    val deepLinkScheme: String
+) {
+    fun deepLinkUri(path: String = ""): String {
+        val cleanPath = path.trimStart('/')
+        return "$deepLinkScheme://$cleanPath"
+    }
+}
+
+object PharosSuiteApps {
+    val CONTACTS = PharosSuiteApp(
+        id = "contacts",
+        displayName = "Pharos Contacts",
+        packageId = "team.pharos.contacts",
+        deepLinkScheme = "pharos-contacts"
+    )
+
+    val DIALER = PharosSuiteApp(
+        id = "dialer",
+        displayName = "Pharos Dialer",
+        packageId = "team.pharos.dialer",
+        deepLinkScheme = "pharos-dialer"
+    )
+
+    val CALENDAR = PharosSuiteApp(
+        id = "calendar",
+        displayName = "Pharos Calendar",
+        packageId = "team.pharos.calendar",
+        deepLinkScheme = "pharos-calendar"
+    )
+
+    val NOTES = PharosSuiteApp(
+        id = "notes",
+        displayName = "Pharos Notes",
+        packageId = "team.pharos.notes",
+        deepLinkScheme = "pharos-notes"
+    )
+
+    val CLOCK = PharosSuiteApp(
+        id = "clock",
+        displayName = "Pharos Clock",
+        packageId = "team.pharos.clock",
+        deepLinkScheme = "pharos-clock"
+    )
+
+    val FILES = PharosSuiteApp(
+        id = "files",
+        displayName = "Pharos Files",
+        packageId = "team.pharos.files",
+        deepLinkScheme = "pharos-files"
+    )
+
+    val MESSAGES = PharosSuiteApp(
+        id = "messages",
+        displayName = "Pharos Messages",
+        packageId = "team.pharos.messages",
+        deepLinkScheme = "pharos-messages"
+    )
+
+    val all: List<PharosSuiteApp> = listOf(
+        CONTACTS,
+        DIALER,
+        CALENDAR,
+        NOTES,
+        CLOCK,
+        FILES,
+        MESSAGES
+    )
+
+    fun byId(id: String): PharosSuiteApp? = all.firstOrNull { it.id == id }
+
+    fun byPackageId(packageId: String): PharosSuiteApp? = all.firstOrNull { it.packageId == packageId }
+}
